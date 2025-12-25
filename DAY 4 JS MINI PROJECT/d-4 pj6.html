@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Shopping Cart System</title>
+</head>
+<body>
+<pre><h2>Mini Project 6 : Shopping Cart System
+Allows users to add/remove items and view the total cost in a shopping cart.
+Requirements:
+ User can add items to the cart.
+ Each item has a name and price.
+ User can view cart items and total price.
+ User can remove an item from the cart.
+ User can type "exit" to stop shopping</h2></pre>
+<button onclick="shopping()">Start Shopping</button>
+
+<script>
+function shopping() {
+
+    let items = [];
+    let prices = [];
+    let total = 0;
+
+    while (true) {
+
+        let choice = prompt(
+            "Choose an option:\n" +
+            "1. Add Item\n" +
+            "2. View Cart\n" +
+            "3. Remove Item\n" +
+            "Type 'exit' to stop"
+        );
+
+        if (choice === "exit") {
+            alert("Shopping finished!");
+            break;
+        }
+
+        // ADD ITEM
+        if (choice == 1) {
+            let item = prompt("Enter item name:");
+            let price = Number(prompt("Enter item price:"));
+
+            items.push(item);
+            prices.push(price);
+            total = total + price;
+
+            alert("Item added!");
+
+        }
+
+        // VIEW CART
+        else if (choice == 2) {
+            if (items.length === 0) {
+                alert("Cart is empty");
+            } else {
+                let message = "Your Cart:\n";
+
+                for (let i = 0; i < items.length; i++) {
+                    message = message + (i + 1) + ". " + items[i] + " - ₹" + prices[i] + "\n";
+                }
+
+                message = message + "\nTotal = ₹" + total;
+                alert(message);
+            }
+        }
+
+        // REMOVE ITEM
+        else if (choice == 3) {
+            let index = Number(prompt("Enter item number to remove:")) - 1;
+
+            if (index >= 0 && index < items.length) {
+                total = total - prices[index];
+                items.splice(index, 1);
+                prices.splice(index, 1);
+                alert("Item removed");
+            } else {
+                alert("Invalid number");
+            }
+        }
+
+        else {
+            alert("Wrong choice");
+        }
+    }
+}
+</script>
+
+</body>
+</html>

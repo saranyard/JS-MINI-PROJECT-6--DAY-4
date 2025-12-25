@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pattern Generator</title>
+    <style>
+        #result,#result1
+        {
+            margin: auto;
+            text-align: center;
+            font-size: 30px;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Mini Project 4: Pattern Generator
+        Objective: Generate triangle/star patterns using loops</h2>
+
+
+    <div id="result"></div>
+
+    <script>
+        let rows = 15;
+        let output = "";
+
+        for (i = 1; i <=15; i++) {
+            for (j = 1; j <= rows - i; j++) {
+                output += "";
+            }
+            for(k=1;k<=2*i-1;k++)
+            {
+                output+="* ";
+            }
+             output += "<br>";
+        }
+        document.getElementById("result").innerHTML=output;
+    </script>
+
+
+
+
+
+
+
+    <!-- another design -->
+    <!-- <div id="result1"></div>
+
+    <script>
+        let rows1 = 15;
+        let output1 = "";
+
+        for (i = 1; i <=15; i++) {
+            for (j = 1; j <= rows1 - i; j++) {
+                output1 += "";
+            }
+            for(k=1;k<=i;k++)
+            {
+                output1+="* ";
+            }
+             output1 += "<br>";
+        }
+        document.getElementById("result1").innerHTML=output1;
+    </script> -->
+
+
+</body>
+
+</html>

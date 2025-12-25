@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multiplication Table Generator</title>
+</head>
+
+<body>
+    <pre><h2>
+        Mini Project 1 : Multiplication Table Generator
+1. User Input: The program should prompt the user to enter a number.
+2. Loop Execution: Use a for loop to iterate from 1 to 10.
+3. Multiplication Calculation: Multiply the input number with the loop counter.
+4. Output Display: Print the multiplication result in a formatted way (num x i =
+result)
+    </h2></pre>
+
+
+
+    <div id="result"></div>
+    <script>
+        const result = document.getElementById("result");
+        const num = Number(prompt("Enter the number:"));
+        for (let i = 1; i <= 10; i++) {
+            const n = num * i;
+            result.innerHTML += `
+        <h2> ${num}*${i}=${n}</h2>`;
+        }
+
+    </script>
+</body>
+
+</html>

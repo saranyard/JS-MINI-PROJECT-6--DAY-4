@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATM Cash Withdrawal System.</title>
+     <style>
+        input[type=number]::-webkit-inner-spin-button,
+        input[type=number]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+        }
+    </style>
+</head>
+<body>
+    <h1>Mini Project 5 : ATM Cash Withdrawal System.</h1>
+    <h2>ATM Cash Withdrawal</h2>
+
+<label>Enter Amount:</label><br><br>
+<input type="number" id="amount"><br><br>
+
+<button onclick="withdraw()">Withdraw</button>
+
+<p id="result"></p>
+<script>
+    let balance = 5000; 
+    function withdraw() {
+        let amount = Number(document.getElementById("amount").value);
+        let result = document.getElementById("result");
+
+        if (amount <= 0) {
+            result.innerText = "Enter a valid amount";
+        }
+        else if (amount % 100 !== 0) {
+            result.innerText = "Amount should be multiple of 100";
+        }
+        else if (amount > balance) {
+            result.innerText = "Insufficient balance";
+        }
+        else {
+            balance = balance - amount;
+            result.innerText =
+                "Withdrawal Successful!\nRemaining Balance: ₹" + balance;
+        }
+    }
+</script>
+
+
+</body>
+</html>

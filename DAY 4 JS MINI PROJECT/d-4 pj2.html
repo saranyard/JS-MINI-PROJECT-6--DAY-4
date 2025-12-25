@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sum of Digits of a Number</title>
+</head>
+
+<body>
+    <pre><h2>Mini Project 2 : Sum of Digits of a Number
+1. User Input: The program should prompt the user to enter a positive number.
+2. Digit Extraction: Use the modulus operator % to extract the last digit.
+3. Summation Process: Use a while loop to repeatedly sum the digits until the
+number becomes 0.
+Output Display: Print the sum of the digits after the loop ends.
+</h2></pre>
+
+
+    <div id="result"></div>
+    <script>
+
+        const number = Number(prompt("Enter the number"));
+
+        let sum = 0;
+        if (number < 0) {
+            alert("Enter a positive number");
+        
+        }
+        else {
+            let num = number;
+
+            while (num > 0) {
+                let lastDigit = num % 10;
+                sum = sum + lastDigit;
+                num = Math.floor(num / 10);
+            }
+            document.getElementById("result").innerHTML = `
+      <h2>Sum of ${number} is ${sum}</h2>`;
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multiples of a Number Finder</title>
+</head>
+
+<body>
+    <pre><h2>
+        Mini Project 3: Multiples of a Number Finder
+Objective: Display all multiples of a given number between 1 and 100.
+Features:
+ Prompt the user for a number.
+ Use a loop to print all its multiples up to 100
+    </h2></pre>
+
+    <div id="result">
+        <h2>The Multiples of the given number are:
+        </h2>
+    </div>
+    <script>
+        const number = Number(prompt("Enter a number"));
+        if (number === 0) {
+            alert("Enter a number greater than 0");
+        }
+        for (let i = 1; i <= 100; i++) {
+            if (i % number === 0) {
+                document.getElementById("result").innerHTML += `
+       <h2> ${i}</h2>
+        `;
+            }
+        }
+    </script>
+
+
+
+
+    <!-- another way -->
+    <!-- <div id="result"></div>
+
+    <script>
+        const number = Number(prompt("Enter a number"));
+        const multiples = [];
+
+        for (let i = 1; i <= 100; i++) {
+            if (i % number === 0) {
+                multiples.push(i);
+            }
+        }
+
+        document.getElementById("result").innerHTML = `
+        <h2>Multiples of ${number}:</h2>
+        <p>${multiples.join(", ")}</p>
+    `;
+    </script> -->
+
+
+</body>
+
+</html>
